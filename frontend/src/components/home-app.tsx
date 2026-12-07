@@ -864,7 +864,7 @@ export default function HomeApp() {
 
   return (
     <AppShell>
-      <main className="mx-auto w-full max-w-5xl px-4 pb-20 pt-10 sm:px-8 md:pt-[12vh]">
+      <main className="mx-auto w-full max-w-6xl px-4 pb-20 pt-8 sm:px-8 md:pt-14">
         {billingSummary?.cancel_at && billingSummary.subscription_provider === "stripe" && (
           <SubscriptionCancelBanner
             cancelAt={billingSummary.cancel_at}
@@ -874,11 +874,11 @@ export default function HomeApp() {
         )}
         {upgradeState?.needsPayment && <PaymentFailedBanner className="mb-8" />}
 
-        <div className="mx-auto max-w-3xl animate-rise">
-          <h1 className="text-center font-display text-3xl font-bold tracking-tight sm:text-[2.6rem] sm:leading-tight">
+        <div className="mx-auto max-w-4xl animate-rise rounded-3xl border bg-card p-4 sm:p-8 lg:p-10">
+          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-[2.6rem] sm:leading-tight">
             {greetingText(t, session.user.name)}
           </h1>
-          <p className="mt-2 text-center text-muted-foreground">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             {t(`subtitleByWorkflow.${activeWorkflow}`)}
           </p>
 
@@ -1082,10 +1082,10 @@ export default function HomeApp() {
               </div>
             )}
 
-            <div className="flex items-center gap-1 px-3 pb-3 sm:px-4">
+            <div className="flex flex-wrap items-center gap-2 border-t border-border/70 px-3 py-3 sm:px-4">
               {!file && (
                 <Chip onClick={() => fileInputRef.current?.click()} disabled={controlsDisabled} aria-label={t("uploadFile")} aria-describedby="source-limits">
-                  <Paperclip className="size-3.5" /><span className="hidden sm:inline">{t("upload")}</span>
+                  <Paperclip className="size-3.5" /><span>{t("upload")}</span>
                 </Chip>
               )}
 
@@ -1358,12 +1358,13 @@ export default function HomeApp() {
                 </Popover>
                 <Button
                   type="submit"
-                  size="icon"
+                  size="default"
                   aria-label={t(`generateByWorkflow.${activeWorkflow}`)}
                   disabled={!hasSource || isLoading || lengthLoading || awaitingWorkflows || topicProblem !== null || instructionsTooLong || advancedProblem !== null}
-                  className="size-9 rounded-full bg-brand text-brand-foreground shadow-sm hover:bg-brand/90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
+                  className="min-h-10 rounded-xl bg-brand px-3 font-semibold text-brand-foreground shadow-sm hover:bg-brand/90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
                 >
-                  {isLoading ? <Loader2 className="size-4 animate-spin" /> : <ArrowUp className="size-4" />}
+                  {isLoading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <ArrowUp className="size-4" aria-hidden />}
+                  <span className="hidden sm:inline">{t(`generateByWorkflow.${activeWorkflow}`)}</span>
                 </Button>
               </div>
             </div>
@@ -1385,9 +1386,9 @@ export default function HomeApp() {
           </p>
         </div>
 
-        <section className="mt-16 md:mt-24" aria-labelledby="recent-heading">
-          <div className="mb-4 flex items-end justify-between">
-            <h2 id="recent-heading" className="font-display text-lg font-bold tracking-tight">{t("recent")}</h2>
+        <section className="mt-10 md:mt-14" aria-labelledby="recent-heading">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="recent-heading" className="font-display text-xl font-bold tracking-tight">{t("recent")}</h2>
             {recent && recent.length > 0 && (
               <Link href="/list" className="group flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
                 {t("viewLibrary")}<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -1399,8 +1400,10 @@ export default function HomeApp() {
               {[0, 1, 2, 3].map((key) => <Skeleton key={key} className="aspect-[3/4] rounded-xl" />)}
             </div>
           ) : recent.length === 0 ? (
-            <div className="rounded-2xl border border-dashed p-10 text-center text-sm text-muted-foreground">
-              {t("recentEmpty")}
+            <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed bg-card p-10 text-center text-sm text-muted-foreground">
+              <span className="flex size-12 items-center justify-center rounded-xl bg-muted text-foreground" aria-hidden><Clapperboard className="size-6" /></span>
+              <p>{t("recentEmpty")}</p>
+              <Button type="button" variant="outline" disabled={controlsDisabled} onClick={() => fileInputRef.current?.click()}><Upload className="size-4" aria-hidden />{t("upload")}</Button>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
@@ -1435,7 +1438,7 @@ function Chip({ active, className, children, ...props }: React.ComponentProps<"b
     <button
       type="button"
       className={cn(
-        "inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent",
+        "inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent",
         active && "border-foreground/30 bg-accent text-foreground",
         className,
       )}
